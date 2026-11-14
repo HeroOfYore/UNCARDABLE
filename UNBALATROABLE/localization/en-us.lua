@@ -120,6 +120,9 @@ return {
                 "You UNBEATABLE'd!",
             },
         },
+        challenge_names = {
+            c_uncardable_ramenroute = "Ramen Girl Route",
+        },
         ["dictionary"] = {
             ["UNCARDABLE_artist"] = 'Artist',
             uncardable_art_credit = "Art by ",
