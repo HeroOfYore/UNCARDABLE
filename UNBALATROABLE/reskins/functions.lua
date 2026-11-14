@@ -32,6 +32,12 @@ G.FUNCS.planet_reskins = function(e)
 	})
 end
 
+G.FUNCS.yuribox = function(e)
+	G.FUNCS.overlay_menu({
+		definition = UNCARDABLE_create_dating_dialogue_UIBox(),
+	})
+end
+
 function UNCARDABLE_create_UIBox_your_collection_content_sets()
 	local deck_tables = {}
 
@@ -386,6 +392,27 @@ function UNCARDABLE_create_planet_UIBox()
 		}
 	})
 	return t
+end
+
+function UNCARDABLE.create_UNCARDABLE_create_dating_dialogue_UIBox()
+	   return {n=G.UIT.ROOT, config={align = "cm"}, nodes={
+      -- Use a Row node to arrange the contents in rows:
+      {n=G.UIT.R, config={align = "cm"}, nodes={
+         -- Use a wrapper Column node to hold the menu name:
+         {n=G.UIT.C, config={align = "cm"}, nodes={
+            {n=G.UIT.T, config={text = menu_name, colour = G.C.UI.TEXT_LIGHT, scale = 0.5}}
+         }},
+         -- Use a wrapper Column node to hold the first menu row:
+         {n=G.UIT.C, config={align = "cm"}, nodes={
+            -- Menu Row 1 contents...
+         }},
+         -- Use a wrapper Column node to hold the second menu row:
+         {n=G.UIT.C, config={align = "cm"}, nodes={
+            -- Menu Row 2 contents...
+         }},
+         -- Etc...
+      }}
+   }}
 end
 
 function UNCARDABLE.alternate_config_planets(center)
