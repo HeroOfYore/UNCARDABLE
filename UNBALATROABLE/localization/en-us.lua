@@ -473,6 +473,30 @@ return {
                     "saltyava"
                 }
             },
+            ['$3yeetpro1'] = {
+                ['text'] = 
+                {
+                    "Yeet"
+                }
+            },
+            ['$3yeetpro2'] = {
+                ['text'] =
+                {
+                    "Pro"
+                }
+            },
+            ['$3yeetpro3'] = {
+                ['text'] =
+                {
+                    "420"
+                }
+            },
+            ['neatneet'] = {
+                ['text'] =
+                {
+                    "NeatNeet"
+                }
+            },
         },
         Joker = {
              j_four_fingers={

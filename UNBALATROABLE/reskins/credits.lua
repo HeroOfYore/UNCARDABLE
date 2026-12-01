@@ -131,7 +131,24 @@ UNCARDABLE.credits =
 				}
 			},
 		}
+	},
+	{ -- 6
+		{
+			{
+				"$3yeetpro",
+				{
+					"Code refactoring",
+				},
+			},
+			{
+				"neatneet",
+				{
+					"Music",
+				},
+			},
+		}
 	}
+
 }
 
 

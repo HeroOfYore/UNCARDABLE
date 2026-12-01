@@ -67,7 +67,10 @@ G.ARGS.LOC_COLOURS['$2nonexistante1'] = HEX("CA0065")
 G.ARGS.LOC_COLOURS['$2nonexistante2'] = HEX("AFB9B4")
 G.ARGS.LOC_COLOURS['ribbown'] = HEX('E000DB')
 G.ARGS.LOC_COLOURS['saltyava'] = G.C.saltyava
---G.ARGS.LOC_COLOURS["yeetpro"]
+G.ARGS.LOC_COLOURS['$3yeetpro1'] = HEX("1C64DD")
+G.ARGS.LOC_COLOURS['$3yeetpro2'] = HEX("ff8e21")
+G.ARGS.LOC_COLOURS['$3yeetpro3'] = HEX("1C64DD")
+G.ARGS.LOC_COLOURS['neatneet'] = G.C.yore
 
 function UNCARDABLE_artist_tooltip(_c, info_queue, card, desc_nodes, specific_vars, full_UI_table)
     localize{type = 'descriptions', set = 'UNCARDABLE Artist', key = _c.key, nodes = desc_nodes, vars = specific_vars or _c.vars}
