@@ -119,21 +119,27 @@ UNCARDABLE.credits =
 				},
 			},
 			{
-				"ribbown",
+				"fieldofgrass",
 				{
-					"Tags",
+					"Jokers",
 				}
 			},
 			{
-				"$2nonexistante",
+				"ribbown",
 				{
-					"Tarot",
+					"Tags",
 				}
 			},
 		}
 	},
 	{ -- 6
 		{
+			{
+				"$2nonexistante",
+				{
+					"Tarot",
+				}
+			},
 			{
 				"$3yeetpro",
 				{
