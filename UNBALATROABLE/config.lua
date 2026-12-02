@@ -11,4 +11,5 @@ return {
     credit_num = 1,
     ["rename_hand_types"] = true;
     ["rename_suits"] = false;
+    ["disablejokernames"] = false;
 }

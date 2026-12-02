@@ -499,7 +499,58 @@ return {
             },
         },
         Joker = {
-             j_four_fingers={
+            j_joker={
+                name="Beat Joker",
+            },
+            j_greedy_joker={
+                name="Evasion",
+            },
+            j_lusty_joker={
+                name="Obsession",
+            },
+            j_wrathful_joker={
+                name="Sorrow",
+            },
+            j_gluttenous_joker={
+                name="Cream-ation",
+            },
+            j_jolly={
+                name="Double Time",
+            },
+            j_zany={
+                name="Bullet Time",
+            },
+            j_mad={
+                name="Release Time",
+            },
+            j_crazy={
+                name="Big Time",
+            },
+            j_droll={
+                name="Chain Time",
+            },
+            j_sly={
+                name="Bastard",
+            },
+            j_wily={
+                name="ARE YOU A KILLER",
+            },
+            j_clever={
+                name="Clever Joker",
+            },
+            j_devious={
+                name="Devious Joker",
+            },
+            j_crafty={
+                name="Housekeeper",
+            },
+            j_half={
+                name="Oh so THAT'S where it went.",
+            },
+            j_stencil={
+                name="Bass Frequency",
+            },
+            j_four_fingers={
                 name="Four Fingers",
                 text={
                     "All {C:attention}Flushes{} and",
@@ -507,24 +558,98 @@ return {
                     "made with {C:attention}4{} cards",
                 },
             },
-            j_loyalty_card = {
-                name = "Prison Records",
-                text = {
-                    "{X:red, C:white} X#1# {} Mult every",
-                    "{C:attention}#2#{} hands played",
-                    "{C:inactive}#3#",
-                },
-            },            
-            j_popcorn = {
-                name = "Procrastination",
-                text={
-                    "{C:mult}+#1#{} Mult",
-                    "{C:mult}-#2#{} Mult per",
-                    "round played",
-                },
+            j_mime={
+                name="Seven Years Different",
+            },
+            j_credit_card={
+                name="I'm a musician! TL Note: This means she's broke",
+            },
+            j_ceremonial={
+                name="BANG!",
+            },
+            j_banner={
+                name="Posting Through It",
+            },
+            j_mystic_summit={
+                name="Tonic Top",
+            },
+            j_marble={
+                name="Moment Monument",
+            },
+            j_loyalty_card={
+                name="Rap Sheet",
+            },
+            j_8_ball={
+                name="DEAD BALL",
+            },
+            j_misprint={
+                name="Anomaly",
+            },
+            j_dusk={
+                name="No Make",
+            },
+            j_raised_fist={
+                name="Reprise",
+            },
+            j_chaos={
+                name="Prisonball",
+            },
+            j_fibonacci={
+                name="Synchronized Joker",
+            },
+            j_steel_joker={
+                name="Isekai",
+            },
+            j_scary_face={
+                name="The Gap",
+            },
+            j_abstract={
+                name="Aniente Joker",
+            },
+            j_delayed_grat={
+                name="Distraction",
+            },
+            j_hack={
+                name="Low Rating...",
+            },
+            j_pareidolia={
+                name="Graffiti",
+            },
+            j_gros_michel={
+                name="Appled Joker",
+            },
+            j_even_steven={
+                name="Sluice",
+            },
+            j_odd_todd={
+                name="I hardly kn",
+            },
+            j_scholar={
+                name="Vivace",
+            },
+            j_business={
+                name="Name Tag",
+            },
+            j_supernova={
+                name="Tired",
+            },
+            j_ride_the_bus={
+                name="Inaba Eki",
+            },
+            j_space={
+                name="AFTERBURN",
+            },
+            j_egg={
+                name="The Stuff Haver",
+            },
+            j_burglar={
+                name="Grand Theft Roomba",
+            },
+            j_blackboard={
+                name="The Basics",
             },
             j_runner={
-                name="Runner",
+                name="Speedrunner",
                 text={
                     "Gains {C:chips}+#2#{} Chips",
                     "if played hand",
@@ -532,16 +657,35 @@ return {
                     "{C:inactive}(Currently {C:chips}+#1#{C:inactive} Chips)",
                 },
             },
-            j_shortcut={
-                name="Shortcut",
-                text={
-                    "Allows {C:attention}Lesbians{} to be",
-                    "made with gaps of {C:attention}1 rank",
-                    "{C:inactive}(ex: {C:attention}10 8 6 5 3{C:inactive})",
-                },
+            j_ice_cream={
+                name="Ice Cream",
+            },
+            j_dna={
+                name="ALL THERE IS TO IT",
+            },
+            j_splash={
+                name="Ramen Joker",
+            },
+            j_blue_joker={
+                name=" ",
+            },
+            j_sixth_sense={
+                name="Sixth Sense",
+            },
+            j_constellation={
+                name="Constellation",
+            },
+            j_hiker={
+                name="Freedom",
+            },
+            j_faceless={
+                name="Nothing Joker",
+            },
+            j_green_joker={
+                name="Rest Joker",
             },
             j_superposition={
-                name="Superposition",
+                name="ROPE BURN",
                 text={
                     "Create a {C:tarot}Tarot{} card if",
                     "poker hand contains an",
@@ -549,21 +693,284 @@ return {
                     "{C:inactive}(Must have room)",
                 },
             },
-            j_wee={
-                name="I'm so tiny! I'm only 2kb!",
+            j_todo_list={
+                name="Empty Diary",
+            },
+            j_cavendish={
+                name="And two thirds of that height is your bow.",
+            },
+            j_card_sharp={
+                name="Honesty",
+            },
+            j_red_card={
+                name="please read the text :(",
+            },
+            j_madness={
+                name="Silent Spiral",
+            },
+            j_square={
+                name="I KNOW WHAT KIND OF PERSON YOU ARE.",
+            },
+            j_seance={
+                name="Awakening",
+            },
+            j_riff_raff={
+                name="Riff-Raff",
+            },
+            j_vampire={
+                name="That One Girl",
+            },
+            j_shortcut={
+                name="Penny's Hole'",
                 text={
-                    "This Joker gains",
-                    "{C:chips}+#2#{} Chips when each",
-                    "played {C:attention}2{} is scored",
-                    "{C:inactive}(Currently {C:chips}+#1#{C:inactive} Chips)",
-                },
-                unlock={
-                    "Win a run in {E:1,C:attention}#1#",
-                    "or fewer rounds",
+                    "Allows {C:attention}Lesbians{} to be",
+                    "made with gaps of {C:attention}1 rank",
+                    "{C:inactive}(ex: {C:attention}10 8 6 5 3{C:inactive})",
                 },
             },
-
-
+            j_hologram={
+                name="Hologram",
+            },
+            j_vagabond={
+                name="Vagabond",
+            },
+            j_baron={
+                name="Baron",
+            },
+            j_cloud_9={
+                name="Cloud 9",
+            },
+            j_rocket={
+                name="Infinite Joker",
+            },
+            j_obelisk={
+                name="Obelisk",
+            },
+            j_midas_mask={
+                name="Midas Mask",
+            },
+            j_luchador={
+                name="Luchador",
+            },
+            j_photograph={
+                name="Photograph",
+            },
+            j_gift={
+                name="Walkman",
+            },
+            j_turtle_bean={
+                name="Quaverlings",
+            },
+            j_erosion={
+                name="Erosion",
+            },
+            j_reserved_parking={
+                name="Reserved Parking",
+            },
+            j_mail={
+                name="Horse Museum",
+            },
+            j_to_the_moon={
+                name="The Dial",
+            },
+            j_hallucination={
+                name="Vision",
+            },
+            j_fortune_teller={
+                name="MIC CHECK",
+            },
+            j_juggler={
+                name="Juggler",
+            },
+            j_drunkard={
+                name="Bart Ender",
+            },
+            j_stone={
+                name="Stone Joker",
+            },
+            j_golden={
+                name="Unbeatable Joker",
+            },
+            j_lucky_cat={
+                name="One-scene Wonder",
+            },
+            j_baseball={
+                name="Whacktime",
+            },
+            j_bull={
+                name="Bull",
+            },
+            j_diet_cola={
+                name="Blue Flavor",
+            },
+            j_trading={
+                name="Trading Card",
+            },
+            j_flash={
+                name="Flash Card",
+            },
+            j_popcorn={
+                name="Procrastination",
+            },
+            j_trousers={
+                name="UNWASHABLE",
+            },
+            j_ancient={
+                name="Demo Tapes",
+            },
+            j_ramen={
+                name="Corazza Special",
+            },
+            j_walkie_talkie={
+                name="Walkie Talkie",
+            },
+            j_selzer={
+                name="Shaker",
+            },
+            j_castle={
+                name="Castle",
+            },
+            j_smiley={
+                name="Smiley Face",
+            },
+            j_campfire={
+                name="Arson Cut",
+            },
+            j_ticket={
+                name="Delta Clearance",
+            },
+            j_mr_bones={
+                name="Paused Joker",
+            },
+            j_acrobat={
+                name="Acrobat",
+            },
+            j_sock_and_buskin={
+                name="Title Fight",
+            },
+            j_swashbuckler={
+                name="WAR DEN",
+            },
+            j_troubadour={
+                name="Trebadour",
+            },
+            j_certificate={
+                name="APB",
+            },
+            j_smeared={
+                name="Spin Cycle",
+            },
+            j_throwback={
+                name="Replay",
+            },
+            j_hanging_chad={
+                name="All She Taught Me",
+            },
+            j_rough_gem={
+                name="Rote Joker",
+            },
+            j_bloodstone={
+                name="The Grave",
+            },
+            j_arrowhead={
+                name="The Opening",
+            },
+            j_onyx_agate={
+                name="The Metaphor",
+            },
+            j_glass={
+                name="Glass Joker",
+            },
+            j_ring_master={
+                name="ALBUM.",
+            },
+            j_flower_pot={
+                name="SWING",
+            },
+            j_blueprint={
+                name="Glass Screw",
+            },
+            j_wee={
+                name="i'm so tiny! i'm only 2kb!",
+            },
+            j_merry_andy={
+                name="Perfect Nine",
+            },
+            j_oops={
+                name="Gambler's Fallacy",
+            },
+            j_idol={
+                name="The Memory",
+            },
+            j_seeing_double={
+                name="As The Romans Do",
+            },
+            j_matador={
+                name="When in Rome",
+            },
+            j_hit_the_road={
+                name="The Chase",
+            },
+            j_duo={
+                name="The Twins",
+            },
+            j_trio={
+                name="The Final",
+            },
+            j_family={
+                name="The Dogma",
+            },
+            j_order={
+                name="The Way Back",
+            },
+            j_tribe={
+                name="The Tribe",
+            },
+            j_stuntman={
+                name="Stuntman",
+            },
+            j_invisible={
+                name="Invisible Joker",
+            },
+            j_brainstorm={
+                name="Brainstorm",
+            },
+            j_satellite={
+                name="AFTERBURNER",
+            },
+            j_shoot_the_moon={
+                name="Cleat",
+            },
+            j_drivers_license={
+                name="Driver's License",
+            },
+            j_cartomancer={
+                name="Cartomancer",
+            },
+            j_astronomer={
+                name="Astronomer",
+            },
+            j_burnt={
+                name="Burnt Joker",
+            },
+            j_bootstraps={
+                name="Bootstraps",
+            },
+            j_caino={
+                name="Chi Xu",
+            },
+            j_triboulet={
+                name="spellbang",
+            },
+            j_yorick={
+                name="Pixelhavokk",
+            },
+            j_chicot={
+                name="Peak Divide",
+            },
+            j_perkeo={
+                name="Maybegirl",
+            },
         }
     }
 }

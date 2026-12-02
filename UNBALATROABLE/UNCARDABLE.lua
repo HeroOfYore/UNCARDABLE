@@ -706,6 +706,12 @@ local UNCARDABLEConfigTab = function()
         ref_table = UNCARDABLE.config,
         ref_value = "disabled",
     })
+    unbal_nodes[#unbal_nodes + 1] = create_toggle({
+        label = "Disable Joker renames",
+        active_colour = HEX("E01BDE"),
+        ref_table = UNCARDABLE.config,
+        ref_value = "disabledjokernames",
+    })
     --[[unbal_nodes[#unbal_nodes + 1] = create_toggle({
         label = "Enable chipispis mode. Probably requires restart",
         active_colour = HEX("E01BDE"),
