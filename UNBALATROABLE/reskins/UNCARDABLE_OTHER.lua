@@ -97,6 +97,7 @@ if UNCARDABLE.config.rename_hand_types then
 end
 
 local function get_isp_number()
+   print("returning random isp number")
    local random_num_of_isp = math.random(0, 7)
    local stringisp = ""
    for j = 1, random_num_of_isp do
@@ -104,19 +105,18 @@ local function get_isp_number()
    end
    return stringisp
 end
-      
 
-   if UNCARDABLE.config.chipispis then
-      print("REPLACING")
-      if UNCARDABLE.config.chipsispis_overload then
-         function SMODS.current_mod.process_loc_text()
-            --print("TWICE")
+if not UNCARDABLE.disabled then
+   function SMODS.current_mod.process_loc_text()
+      if UNCARDABLE.config.chipispis then
+         print("REPLACING")
+         if UNCARDABLE.config.chipnumsis then
+            print("twice")
             G.localization.descriptions.Edition.e_foil.text[1] = string.gsub(G.localization.descriptions.Edition.e_foil.text[1], " chips", " chipispis")
             G.localization.descriptions.Blind.bl_flint.text[1] = string.gsub(G.localization.descriptions.Blind.bl_flint.text[1], " Chips", " Chipispis")
             G.localization.descriptions.Back.b_plasma.text[1] = string.gsub(G.localization.descriptions.Back.b_plasma.text[1], "Chips", "Chipispis")
             for pos, locstring in pairs(G.localization.descriptions.Joker) do
-               --print(locstring)
-               --print(pos)
+               print(locstring)
                for text, lstring in pairs(G.localization.descriptions.Joker[pos].text) do
                   local ispis = "chip" .. get_isp_number() .. "is"
                   G.localization.descriptions.Joker[pos].text[text] = string.gsub(lstring, "Chips", ispis)
@@ -124,22 +124,19 @@ end
             end
             for pos, locstring in pairs(G.localization.descriptions.Planet) do
                for text, lstring in pairs(G.localization.descriptions.Planet[pos].text) do
-                  local ispis = " chip" .. get_isp_number() .. "is"
-
+                  local ispis = " chip" .. get_isp_number() .. "is"       
                   G.localization.descriptions.Planet[pos].text[text] = string.gsub(lstring, " chips", ispis)
                end
             end 
             for pos, locstring in pairs(G.localization.descriptions.Other) do
                for text, lstring in pairs(G.localization.descriptions.Other[pos].text) do
-                  local ispis = " chip" .. get_isp_number() .. "is"
-
+                  local ispis = " chip" .. get_isp_number() .. "is"         
                     G.localization.descriptions.Other[pos].text[text] = string.gsub(lstring, " chips", ispis)
                end
-            end 
+            end
          end
       else
-         function SMODS.current_mod.process_loc_text()
-            --print("TWICE")
+            print("PLEASE")
             G.localization.descriptions.Edition.e_foil.text[1] = string.gsub(G.localization.descriptions.Edition.e_foil.text[1], " chips", " chipispis")
             G.localization.descriptions.Blind.bl_flint.text[1] = string.gsub(G.localization.descriptions.Blind.bl_flint.text[1], " Chips", " Chipispis")
             G.localization.descriptions.Back.b_plasma.text[1] = string.gsub(G.localization.descriptions.Back.b_plasma.text[1], "Chips", "Chipispis")
@@ -161,46 +158,43 @@ end
                end
             end 
          end
+      
+      if UNCARDABLE.config.rename_suits then
+      print("RE-SUITING")
+         -- decks
+         G.localization.descriptions.Back.b_checkered.text[3] = string.gsub(G.localization.descriptions.Back.b_checkered.text[3], " Hearts", " Tapes")
+         G.localization.descriptions.Back.b_checkered.text[2] = string.gsub(G.localization.descriptions.Back.b_checkered.text[2], " Spades", " Guitars")
+         print(G.localization.descriptions.Back.b_checkered.text[2])
+         -- blinds
+         G.localization.descriptions.Blind.bl_head.text[1] = string.gsub(G.localization.descriptions.Blind.bl_head.text[1], " Heart", " Tape")
+         G.localization.descriptions.Blind.bl_goad.text[1] = string.gsub(G.localization.descriptions.Blind.bl_goad.text[1], " Spade", " Guitar")
+         G.localization.descriptions.Blind.bl_window.text[1] = string.gsub(G.localization.descriptions.Blind.bl_window.text[1], " Diamond", " Synth")
+         G.localization.descriptions.Blind.bl_club.text[1] = string.gsub(G.localization.descriptions.Blind.bl_club.text[1], " Club", " Drum")
+         
+         --jokers
+         G.localization.descriptions.Joker.j_bloodstone.text[3] = string.gsub(G.localization.descriptions.Joker.j_bloodstone.text[3], "Heart", "Tape")
+         G.localization.descriptions.Joker.j_flower_pot.text[4] = string.gsub(G.localization.descriptions.Joker.j_flower_pot.text[4], "Heart", "Tape")
+         G.localization.descriptions.Joker.j_smeared.text[1] = string.gsub(G.localization.descriptions.Joker.j_smeared.text[1], "Hearts", "Tapes")
+         G.localization.descriptions.Joker.j_smeared.text[3] = string.gsub(G.localization.descriptions.Joker.j_smeared.text[3], "Spades", "Guitars") 
+         G.localization.descriptions.Joker.j_arrowhead.text[2] = string.gsub(G.localization.descriptions.Joker.j_arrowhead.text[2], "Spade", "Guitar")
+         G.localization.descriptions.Joker.j_flower_pot.text[4] = string.gsub(G.localization.descriptions.Joker.j_flower_pot.text[4], "Spade", "Guitar")
+         G.localization.descriptions.Joker.j_flower_pot.text[3] = string.gsub(G.localization.descriptions.Joker.j_flower_pot.text[3], "Diamond", "Synth")
+         G.localization.descriptions.Joker.j_rough_gem.text[2] = string.gsub(G.localization.descriptions.Joker.j_rough_gem.text[2], "Diamond", "Synth")
+         G.localization.descriptions.Joker.j_smeared.text[1] = string.gsub(G.localization.descriptions.Joker.j_smeared.text[1], "Diamonds", "Synths")
+         G.localization.descriptions.Joker.j_flower_pot.text[3] = string.gsub(G.localization.descriptions.Joker.j_flower_pot.text[3], "Club", "Drum")
+         G.localization.descriptions.Joker.j_onyx_agate.text[2] = string.gsub(G.localization.descriptions.Joker.j_onyx_agate.text[2], "Club", "Drum")
+         G.localization.descriptions.Joker.j_seeing_double.text[3] = string.gsub(G.localization.descriptions.Joker.j_seeing_double.text[3], "Club", "Drum")
+         G.localization.descriptions.Joker.j_smeared.text[3] = string.gsub(G.localization.descriptions.Joker.j_smeared.text[3], "Clubs", "Drums") 
+         -- suits plural
+         G.localization.misc.suits_plural.Hearts = string.gsub(G.localization.misc.suits_plural.Hearts, "Hearts", "Tapes")
+         G.localization.misc.suits_plural.Spades = string.gsub(G.localization.misc.suits_plural.Spades, "Spades", "Guitars")
+         G.localization.misc.suits_plural.Diamonds = string.gsub(G.localization.misc.suits_plural.Diamonds, "Diamonds", "Synths")
+         G.localization.misc.suits_plural.Clubs = string.gsub(G.localization.misc.suits_plural.Clubs, "Clubs", "Drums")
+         --suits singular
+         G.localization.misc.suits_singular.Hearts = string.gsub(G.localization.misc.suits_singular.Hearts, "Heart", "Tape")
+         G.localization.misc.suits_singular.Spades = string.gsub(G.localization.misc.suits_singular.Spades, "Spade", "Guitar")
+         G.localization.misc.suits_singular.Diamonds = string.gsub(G.localization.misc.suits_singular.Diamonds, "Diamond", "Synth")
+         G.localization.misc.suits_singular.Clubs  = string.gsub(G.localization.misc.suits_singular.Clubs, "Club", "Drum")
       end
    end
-
-if UNCARDABLE.config.rename_suits then
-   print("RE-SUITING")
-   function SMODS.current_mod.process_loc_text()
-      -- decks
-      G.localization.descriptions.Back.b_checkered.text[3] = string.gsub(G.localization.descriptions.Back.b_checkered.text[3], " Hearts", " Tapes")
-      G.localization.descriptions.Back.b_checkered.text[2] = string.gsub(G.localization.descriptions.Back.b_checkered.text[2], " Spades", " Guitars")
-      print(G.localization.descriptions.Back.b_checkered.text[2])
-      -- blinds
-      G.localization.descriptions.Blind.bl_head.text[1] = string.gsub(G.localization.descriptions.Blind.bl_head.text[1], " Heart", " Tape")
-      G.localization.descriptions.Blind.bl_goad.text[1] = string.gsub(G.localization.descriptions.Blind.bl_goad.text[1], " Spade", " Guitar")
-      G.localization.descriptions.Blind.bl_window.text[1] = string.gsub(G.localization.descriptions.Blind.bl_window.text[1], " Diamond", " Synth")
-      G.localization.descriptions.Blind.bl_club.text[1] = string.gsub(G.localization.descriptions.Blind.bl_club.text[1], " Club", " Drum")
-      
-      --jokers
-      G.localization.descriptions.Joker.j_bloodstone.text[3] = string.gsub(G.localization.descriptions.Joker.j_bloodstone.text[3], "Heart", "Tape")
-      G.localization.descriptions.Joker.j_flower_pot.text[4] = string.gsub(G.localization.descriptions.Joker.j_flower_pot.text[4], "Heart", "Tape")
-      G.localization.descriptions.Joker.j_smeared.text[1] = string.gsub(G.localization.descriptions.Joker.j_smeared.text[1], "Hearts", "Tapes")
-      G.localization.descriptions.Joker.j_smeared.text[3] = string.gsub(G.localization.descriptions.Joker.j_smeared.text[3], "Spades", "Guitars") 
-      G.localization.descriptions.Joker.j_arrowhead.text[2] = string.gsub(G.localization.descriptions.Joker.j_arrowhead.text[2], "Spade", "Guitar")
-      G.localization.descriptions.Joker.j_flower_pot.text[4] = string.gsub(G.localization.descriptions.Joker.j_flower_pot.text[4], "Spade", "Guitar")
-      G.localization.descriptions.Joker.j_flower_pot.text[3] = string.gsub(G.localization.descriptions.Joker.j_flower_pot.text[3], "Diamond", "Synth")
-      G.localization.descriptions.Joker.j_rough_gem.text[2] = string.gsub(G.localization.descriptions.Joker.j_rough_gem.text[2], "Diamond", "Synth")
-      G.localization.descriptions.Joker.j_smeared.text[1] = string.gsub(G.localization.descriptions.Joker.j_smeared.text[1], "Diamonds", "Synths")
-      G.localization.descriptions.Joker.j_flower_pot.text[3] = string.gsub(G.localization.descriptions.Joker.j_flower_pot.text[3], "Club", "Drum")
-      G.localization.descriptions.Joker.j_onyx_agate.text[2] = string.gsub(G.localization.descriptions.Joker.j_onyx_agate.text[2], "Club", "Drum")
-      G.localization.descriptions.Joker.j_seeing_double.text[3] = string.gsub(G.localization.descriptions.Joker.j_seeing_double.text[3], "Club", "Drum")
-      G.localization.descriptions.Joker.j_smeared.text[3] = string.gsub(G.localization.descriptions.Joker.j_smeared.text[3], "Clubs", "Drums") 
-      -- suits plural
-      G.localization.misc.suits_plural.Hearts = string.gsub(G.localization.misc.suits_plural.Hearts, "Hearts", "Tapes")
-      G.localization.misc.suits_plural.Spades = string.gsub(G.localization.misc.suits_plural.Spades, "Spades", "Guitars")
-      G.localization.misc.suits_plural.Diamonds = string.gsub(G.localization.misc.suits_plural.Diamonds, "Diamonds", "Synths")
-      G.localization.misc.suits_plural.Clubs = string.gsub(G.localization.misc.suits_plural.Clubs, "Clubs", "Drums")
-      --suits singular
-      G.localization.misc.suits_singular.Hearts = string.gsub(G.localization.misc.suits_singular.Hearts, "Heart", "Tape")
-      G.localization.misc.suits_singular.Spades = string.gsub(G.localization.misc.suits_singular.Spades, "Spade", "Guitar")
-      G.localization.misc.suits_singular.Diamonds = string.gsub(G.localization.misc.suits_singular.Diamonds, "Diamond", "Synth")
-      G.localization.misc.suits_singular.Clubs  = string.gsub(G.localization.misc.suits_singular.Clubs, "Club", "Drum")
-   end
-
 end

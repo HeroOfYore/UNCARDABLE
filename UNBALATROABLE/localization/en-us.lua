@@ -499,57 +499,6 @@ return {
             },
         },
         Joker = {
-            j_joker={
-                name="Beat Joker",
-            },
-            j_greedy_joker={
-                name="Evasion",
-            },
-            j_lusty_joker={
-                name="Obsession",
-            },
-            j_wrathful_joker={
-                name="Sorrow",
-            },
-            j_gluttenous_joker={
-                name="Cream-ation",
-            },
-            j_jolly={
-                name="Double Time",
-            },
-            j_zany={
-                name="Bullet Time",
-            },
-            j_mad={
-                name="Release Time",
-            },
-            j_crazy={
-                name="Big Time",
-            },
-            j_droll={
-                name="Chain Time",
-            },
-            j_sly={
-                name="Bastard",
-            },
-            j_wily={
-                name="ARE YOU A KILLER",
-            },
-            j_clever={
-                name="Clever Joker",
-            },
-            j_devious={
-                name="Devious Joker",
-            },
-            j_crafty={
-                name="Housekeeper",
-            },
-            j_half={
-                name="Oh so THAT'S where it went.",
-            },
-            j_stencil={
-                name="Bass Frequency",
-            },
             j_four_fingers={
                 name="Four Fingers",
                 text={
@@ -557,96 +506,6 @@ return {
                     "{C:attention}Lesbians{} can be",
                     "made with {C:attention}4{} cards",
                 },
-            },
-            j_mime={
-                name="Seven Years Different",
-            },
-            j_credit_card={
-                name="I'm a musician! TL Note: This means she's broke",
-            },
-            j_ceremonial={
-                name="BANG!",
-            },
-            j_banner={
-                name="Posting Through It",
-            },
-            j_mystic_summit={
-                name="Tonic Top",
-            },
-            j_marble={
-                name="Moment Monument",
-            },
-            j_loyalty_card={
-                name="Rap Sheet",
-            },
-            j_8_ball={
-                name="DEAD BALL",
-            },
-            j_misprint={
-                name="Anomaly",
-            },
-            j_dusk={
-                name="No Make",
-            },
-            j_raised_fist={
-                name="Reprise",
-            },
-            j_chaos={
-                name="Prisonball",
-            },
-            j_fibonacci={
-                name="Synchronized Joker",
-            },
-            j_steel_joker={
-                name="Isekai",
-            },
-            j_scary_face={
-                name="The Gap",
-            },
-            j_abstract={
-                name="Aniente Joker",
-            },
-            j_delayed_grat={
-                name="Distraction",
-            },
-            j_hack={
-                name="Low Rating...",
-            },
-            j_pareidolia={
-                name="Graffiti",
-            },
-            j_gros_michel={
-                name="Appled Joker",
-            },
-            j_even_steven={
-                name="Sluice",
-            },
-            j_odd_todd={
-                name="I hardly kn",
-            },
-            j_scholar={
-                name="Vivace",
-            },
-            j_business={
-                name="Name Tag",
-            },
-            j_supernova={
-                name="Tired",
-            },
-            j_ride_the_bus={
-                name="Inaba Eki",
-            },
-            j_space={
-                name="AFTERBURN",
-            },
-            j_egg={
-                name="The Stuff Haver",
-            },
-            j_burglar={
-                name="Grand Theft Roomba",
-            },
-            j_blackboard={
-                name="The Basics",
             },
             j_runner={
                 name="Speedrunner",
@@ -656,33 +515,6 @@ return {
                     "contains a {C:attention}Lesbian{}",
                     "{C:inactive}(Currently {C:chips}+#1#{C:inactive} Chips)",
                 },
-            },
-            j_ice_cream={
-                name="Ice Cream",
-            },
-            j_dna={
-                name="ALL THERE IS TO IT",
-            },
-            j_splash={
-                name="Ramen Joker",
-            },
-            j_blue_joker={
-                name=" ",
-            },
-            j_sixth_sense={
-                name="Sixth Sense",
-            },
-            j_constellation={
-                name="Constellation",
-            },
-            j_hiker={
-                name="Freedom",
-            },
-            j_faceless={
-                name="Nothing Joker",
-            },
-            j_green_joker={
-                name="Rest Joker",
             },
             j_superposition={
                 name="ROPE BURN",
