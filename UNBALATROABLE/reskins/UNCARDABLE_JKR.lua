@@ -41,7 +41,7 @@
         j_sock_and_buskin = {pos = 38, artist = {'8z'}, rename = "Title Fight"},
         j_steel_joker = {pos = 39, artist={'stanza'}, rename = "Isekai"},
         j_to_the_moon = {pos = 40, artist={'birb'}, rename = "The Dial"},
-        j_sly = {pos= 41, artist={'8z'}, rename = "Bastard"},
+        j_sly = {pos= 41, artist={'8z'}, rename = "Sly Swine"},
         j_greedy_joker = {pos = 42, artist = {'epicelle'}, rename = "Evasion"},
         j_ticket = {pos = 43, artist={'heroofyore'}, rename = "Delta Clearance"},
         j_bull = {pos = 44, artist = {'heroofyore'}, rename = "COP TRAUMA"},
@@ -186,6 +186,11 @@
             loc_vars = function(self, info_queue, card)
                 return { vars = { card.ability.extran.mult, card.ability.extran.mult_loss } }
             end,
+            process_loc_text = function(self)                                          
+                if not UNCARDABLE.config.disablejokernames then                        
+                    G.localization.descriptions.Joker[self.key]["name"] = "STALLING"
+                end                                                                    
+            end,                                                                       
             calculate = function(self, card, context)
                 if context.end_of_round and context.game_over == false and context.main_eval and not context.blueprint then
                     if card.ability.extran.mult - card.ability.extran.mult_loss <= 0 then
@@ -221,6 +226,11 @@
             loc_vars = function(self, info_queue, card)
                 return { vars = {card.ability.extra.h_size, card.ability.extra.h_mod}}
             end,
+            process_loc_text = function(self)                                          
+                if not UNCARDABLE.config.disablejokernames then                        
+                    G.localization.descriptions.Joker[self.key]["name"] = "QUAVERLINGS"
+                end                                                                    
+            end,                                                                       
             calculate = function(self, card, context)
                 if context.end_of_round and context.game_over == false and context.main_eval and not context.blueprint then
                     if card.ability.extra.h_size - card.ability.extra.h_mod <= 0 then
@@ -264,6 +274,11 @@
                     }
                 }
             end,
+            process_loc_text = function(self)                                          
+                if not UNCARDABLE.config.disablejokernames then                        
+                    G.localization.descriptions.Joker[self.key]["name"] = "Rap Sheet"
+                end                                                                    
+            end,                                                                       
             calculate = function(self, card, context)
                 if context.joker_main then 
                     card.ability.extra.loyalty_remaining = (card.ability.extra.every - 1 - (G.GAME.hands_played - card.ability.hands_played_at_create)) %
@@ -315,7 +330,12 @@
                         }
                     end
                 end
-            end
+            end,
+            process_loc_text = function(self)                                          
+                if not UNCARDABLE.config.disablejokernames then                        
+                    G.localization.descriptions.Joker[self.key]["name"] = "DAW Debt" 
+                end                                                                    
+            end,                                                                       
         }, true)
 
     SMODS.Atlas{
@@ -332,7 +352,12 @@
                 card.children.floating_sprite:draw_shader('hologram', nil, card.ARGS.send_to_shader, nil,
                     card.children.center, 2 * scale_mod, 2 * rotate_mod)
                 card.hover_tilt = card.hover_tilt / 1.5
-            end
+            end,
+            process_loc_text = function(self)                                            
+                if not UNCARDABLE.config.disablejokernames then                          
+                    G.localization.descriptions.Joker[self.key]["name"] = "NO SIGNAL"
+                end                                                                      
+            end,                                                                         
             },
         }, true)
 
@@ -359,7 +384,12 @@
                     pos = 4
                 end
                 card.children.center:set_sprite_pos({x = pos, y = 0})
-            end
+            end,
+            process_loc_text = function(self)                                            
+                if not UNCARDABLE.config.disablejokernames then                          
+                    G.localization.descriptions.Joker[self.key]["name"] = "Housekeeper"
+                end                                                                      
+            end,                                                                         
         }, true)
 
         SMODS.Joker:take_ownership("j_golden", {
@@ -379,7 +409,12 @@
             end,
             add_to_deck = function(self, card, from_debuff)
                 SMODS.calculate_effect({message = 'TN: It should be all caps or no caps', duration = 20}, card)
-            end
+            end,
+            process_loc_text = function(self)                                            
+                if not UNCARDABLE.config.disablejokernames then                          
+                    G.localization.descriptions.Joker[self.key]["name"] = "Unbeatable Joker"
+                end                                                                      
+            end,                                                                         
         }, true)
     end
 
@@ -409,7 +444,12 @@
         set_sprites = function(self, card, front)
             local randompos = math.random(0, 4)
             card.children.center:set_sprite_pos({x = randompos, y = 0})
-        end
+        end,
+        process_loc_text = function(self)                                            
+            if not UNCARDABLE.config.disablejokernames then                          
+                G.localization.descriptions.Joker[self.key]["name"] = "Vision"
+            end                                                                      
+        end,                                                                         
     }, true)
 
     SMODS.Joker:take_ownership("j_obelisk", {
@@ -425,6 +465,11 @@
                 artist_credits = {"birb"}
             end
         end,
+        process_loc_text = function(self)                                            
+            if not UNCARDABLE.config.disablejokernames then                          
+                G.localization.descriptions.Joker[self.key]["name"] = "Sacred Texts"
+            end                                                                      
+        end,                                                                         
     }, true)
 
 
@@ -433,114 +478,114 @@
 
 
     G.UNCARDABLE_animated_jokers = {
-        j_lucky_cat = {row = 0, artist = {'heroofyore'}, anim = "j_lucky_cat_anim"},
-        j_gift = {row = 1, artist = {'heroofyore'}, anim = "j_gift_anim"},
-        j_odd_todd = {row = 2, artist = {'heroofyore'}, anim = "j_odd_todd_anim"},
-        j_brainstorm = {row = 3, artist = {'heroofyore'}, anim = "j_brainstorm_anim"},
-        j_campfire = {row = 4, artist = {'heroofyore'}, anim = "j_campfire_anim"},
+        j_lucky_cat = {row = 0, artist = {'heroofyore'}, anim = "j_lucky_cat_anim", rename = "One Scene Wonder"},
+        j_gift = {row = 1, artist = {'heroofyore'}, anim = "j_gift_anim", rename = "Walkman"},
+        j_odd_todd = {row = 2, artist = {'heroofyore'}, anim = "j_odd_todd_anim", rename = "I hardly kn"},
+        j_brainstorm = {row = 3, artist = {'heroofyore'}, anim = "j_brainstorm_anim", rename = "Brain Poison"},
+        j_campfire = {row = 4, artist = {'heroofyore'}, anim = "j_campfire_anim", rename = "{C:red}Arson Cut"},
 
-        j_smeared = {row = 0, artist = {'heroofyore'}, anim = "j_smeared_anim"},
-        j_ramen = {row = 1, artist = {'heroofyore'}, anim = "j_ramen_anim"},
-        j_flower_pot = {row = 2, artist = {'heroofyore'}, anim = "j_flower_pot_anim"},
-        j_madness = {row = 3, artist = {'heroofyore'}, anim = "j_madness_anim"},
-        j_zany = {row = 4, artist = {'$7bramble'}, anim = "j_zany_anim"},
-        j_todo_list = {row = 0, artist = {'heroofyore'}, anim = "j_todo_list_anim"},
+        j_smeared = {row = 0, artist = {'heroofyore'}, anim = "j_smeared_anim", rename = "Spin Cycle"},
+        j_ramen = {row = 1, artist = {'heroofyore'}, anim = "j_ramen_anim", rename = "Corazza Special"},
+        j_flower_pot = {row = 2, artist = {'heroofyore'}, anim = "j_flower_pot_anim", rename = "S W I N G"}, --may need some fuckery for this one later on.
+        j_madness = {row = 3, artist = {'heroofyore'}, anim = "j_madness_anim", rename = "Silent Spiral"},
+        j_zany = {row = 4, artist = {'$7bramble'}, anim = "j_zany_anim", rename = "Spike Note"},
+        j_todo_list = {row = 0, artist = {'heroofyore'}, anim = "j_todo_list_anim", rename = "Empty Diary"},
 
-        j_wee = {row = 0, artist = {'guac', 'heroofyore'}, {name = "j_wee_anim"}},
+        j_wee = {row = 0, artist = {'guac', 'heroofyore'}, {name = "j_wee_anim"}, rename = "i'm so tiny! i'm only 2kb!"},
 
-        j_egg = {row = 0, artist = {'heroofyore'}, anim = "j_egg_anim"},
-        j_burnt = {row = 1, artist = {'heroofyore'}, anim = "j_burnt_anim"},
-        j_invisible = {row = 2, artist = {'heroofyore'}, anim = "j_invisible_anim"},
+        j_egg = {row = 0, artist = {'heroofyore'}, anim = "j_egg_anim", rename = "The Stuff Haver"},
+        j_burnt = {row = 1, artist = {'heroofyore'}, anim = "j_burnt_anim", rename = "Tragic Joker"},
+        j_invisible = {row = 2, artist = {'heroofyore'}, anim = "j_invisible_anim", rename = "Fell For It"},
 
-        j_bloodstone = {row = 0, artist = {'heroofyore'}, anim = "j_bloodstone_anim"},
-        j_jolly = {row = 1, artist = {'$7bramble'}, anim = "j_jolly_anim"},
+        j_bloodstone = {row = 0, artist = {'heroofyore'}, anim = "j_bloodstone_anim", rename = "The Grave"},
+        j_jolly = {row = 1, artist = {'$7bramble'}, anim = "j_jolly_anim", rename = "Blue Note"},
 
-        j_constellation = {row = 0, artist = {'heroofyore'}, anim = "j_constellation_anim"},
-        j_shoot_the_moon = {row = 1, artist = {'heroofyore'}, anim = "j_shoot_the_moon_anim"},
+        j_constellation = {row = 0, artist = {'heroofyore'}, anim = "j_constellation_anim", rename = "Heart to Heart"},
+        j_shoot_the_moon = {row = 1, artist = {'heroofyore'}, anim = "j_shoot_the_moon_anim", rename = "Cleat"},
 
-        j_superposition = {row = 0, artist = {'ermywurm'}, anim = "j_superposition_anim"},
-        j_astronomer = {row = 1, artist = {'heroofyore'}, anim = "j_astronomer_anim"},
-        j_baron = {row = 2, artist = {'heroofyore'}, anim = "j_baron_anim"},
-        j_dusk = {row = 3, artist = {'heroofyore'}, anim = "j_dusk_anim"},
+        j_superposition = {row = 0, artist = {'ermywurm'}, anim = "j_superposition_anim", rename = "ROPE BURN"},
+        j_astronomer = {row = 1, artist = {'heroofyore'}, anim = "j_astronomer_anim", rename = "WAITING"},
+        j_baron = {row = 2, artist = {'heroofyore'}, anim = "j_baron_anim", rename = "She"},
+        j_dusk = {row = 3, artist = {'heroofyore'}, anim = "j_dusk_anim", rename = "No Make"},
 
-        j_misprint = {row = 0, artist = {'heroofyore'}, anim = "j_misprint_anim"},
+        j_misprint = {row = 0, artist = {'heroofyore'}, anim = "j_misprint_anim", rename = "Anomaly"},
 
-        j_fibonacci = {row = 0, artist = {'heroofyore'}, anim = "j_fibonacci_anim"},
+        j_fibonacci = {row = 0, artist = {'heroofyore'}, anim = "j_fibonacci_anim", rename = "Acoustic Joker"},
 
-        j_vampire = {row = 0, artist = {'ermywurm'}, anim = "j_vampire_anim"},
+        j_vampire = {row = 0, artist = {'ermywurm'}, anim = "j_vampire_anim", rename = "That One Girl"},
 
-        j_supernova = {row = 0, artist = {'heroofyore'}, anim = "j_supernova_anim"},
+        j_supernova = {row = 0, artist = {'heroofyore'}, anim = "j_supernova_anim", rename = "I'M SO FUCKING TIRED"},
 
-        j_throwback = {row = 0, artist = {'heroofyore'}, anim = "j_throwback_anim"},
-        j_seance = {row = 1, artist = {'heroofyore'}, anim = "j_seance_anim"},
+        j_throwback = {row = 0, artist = {'heroofyore'}, anim = "j_throwback_anim", rename = "Replay"},
+        j_seance = {row = 1, artist = {'heroofyore'}, anim = "j_seance_anim", rename = "And the idea..."},
 
-        j_hit_the_road = {row = 0, artist = {'heroofyore'}, anim = "j_hit_the_road_anim"},
-        j_stone = {row = 0, artist = {'ploutre'}, anim = "j_stone_anim"},
+        j_hit_the_road = {row = 0, artist = {'heroofyore'}, anim = "j_hit_the_road_anim", rename = "The Chase"},
+        j_stone = {row = 0, artist = {'ploutre'}, anim = "j_stone_anim", rename = "Hard Time"},
 
-        j_reserved_parking = {row = 0, artist= {'heroofyore'}, anim = "j_reserved_parking_anim"},
+        j_reserved_parking = {row = 0, artist= {'heroofyore'}, anim = "j_reserved_parking_anim", rename = "Breast"},
 
-        j_droll = {row = 0, artist = {'$7bramble', 'heroofyore'}, anim = "j_droll_anim"},
-        j_onyx_agate = {row = 0, artist = {'heroofyore'}, anim = "j_onyx_agate_anim"},
+        j_droll = {row = 0, artist = {'$7bramble', 'heroofyore'}, anim = "j_droll_anim", rename = "Pink Note"},
+        j_onyx_agate = {row = 0, artist = {'heroofyore'}, anim = "j_onyx_agate_anim", rename = "The Metaphor"},
 
-        j_rocket = {row = 0, artist = {'heroofyore'}, anim = "j_rocket_anim"},
+        j_rocket = {row = 0, artist = {'heroofyore'}, anim = "j_rocket_anim", rename = "Infinity Chase"},
 
-        j_splash = {row = 0, artist = {'heroofyore'}, anim = "j_splash_anim"},
+        j_splash = {row = 0, artist = {'heroofyore'}, anim = "j_splash_anim", rename = "Ramen Joker"},
         
-        j_drivers_license = {row = 0, artist = {'heroofyore'}, anim = "j_drivers_license_anim"},
+        j_drivers_license = {row = 0, artist = {'heroofyore'}, anim = "j_drivers_license_anim", rename = "Opsec"},
     
-        j_duo = {row = 0, artist = {'heroofyore'}, anim = "j_duo_anim"},
-        j_trio = {row = 0, artist = {'heroofyore'}, anim = "j_trio_anim"},
-        j_family = {row = 0, artist = {'heroofyore'}, anim = "j_family_anim"},
-        j_order = {row = 0, artist = {'heroofyore'}, anim = "j_order_anim"},
-        j_tribe = {row = 0, artist = {'heroofyore'}, anim = "j_tribe_anim"},
+        j_duo = {row = 0, artist = {'heroofyore'}, anim = "j_duo_anim", rename = "The Prodigies"},
+        j_trio = {row = 0, artist = {'heroofyore'}, anim = "j_trio_anim", rename = "The Finale"},
+        j_family = {row = 0, artist = {'heroofyore'}, anim = "j_family_anim", rename = "The Band"},
+        j_order = {row = 0, artist = {'heroofyore'}, anim = "j_order_anim", rename = "The Dogma"},
+        j_tribe = {row = 0, artist = {'heroofyore'}, anim = "j_tribe_anim", rename = "The Way Back"},
 
-        j_raised_fist = {row = 0, artist = {'heroofyore'}, anim ="j_raised_fist_anim"},
+        j_raised_fist = {row = 0, artist = {'heroofyore'}, anim ="j_raised_fist_anim", rename = "Reprise"},
 
-        j_mystic_summit = {row = 0, artist = {'heroofyore'}, anim = "j_mystic_summit_anim"},
-        j_erosion = {row = 0, artist = {'heroofyore'}, anim = "j_erosion_anim"},
-        j_arrowhead = {row = 0, artist = {'heroofyore'}, anim ="j_arrowhead_anim"},
+        j_mystic_summit = {row = 0, artist = {'heroofyore'}, anim = "j_mystic_summit_anim", rename = "Tonic Top"},
+        j_erosion = {row = 0, artist = {'heroofyore'}, anim = "j_erosion_anim", rename = "That Tree"},
+        j_arrowhead = {row = 0, artist = {'heroofyore'}, anim ="j_arrowhead_anim", rename = "The Opener"},
 
-        j_red_card = {row = 0, artist = {'heroofyore'}, anim = "j_red_card_anim"},
-        j_burglar = {row = 0, artist = {'heroofyore'}, anim = "j_burglar_anim"},
-        j_wrathful_joker = {row = 0, artist = {'heroofyore'}, anim = "j_wrathful_joker_anim"},
-        j_card_sharp = {row = 0, artist = {'heroofyore'}, anim = "j_card_sharp_anim"},
-        j_even_steven = {row = 0, artist = {'murdock'}, anim = "j_even_steven_anim"},
-        j_chaos = {row = 0, artist = {'heroofyore'}, anim = "j_chaos_anim"},
-        j_gluttenous_joker = {row = 0, artist = {'heroofyore'}, anim = "j_gluttenous_joker_anim"},
-        j_wily = {row = 0, artist = {'heroofyore'}, anim = "j_wily_anim"},
-        j_mime = {row = 0, artist = {'heroofyore'}, anim = "j_mime_anim"},
-        j_mad = {row = 0, artist = {'murdock'}, anim = "j_mad_anim"},
-        j_hack = {row = 0, artist = {'heroofyore'}, anim = "j_hack_anim"},
-        j_golden = {row = 0, artist = {'heroofyore'}, anim = "j_golden_anim"},
-        j_baseball = {row = 0, artist = {'heroofyore'}, anim = "j_baseball_anim"},
+        j_red_card = {row = 0, artist = {'heroofyore'}, anim = "j_red_card_anim", rename = "please read the text :("},
+        j_burglar = {row = 0, artist = {'heroofyore'}, anim = "j_burglar_anim", rename = "Grand Theft Roomba"},
+        j_wrathful_joker = {row = 0, artist = {'heroofyore'}, anim = "j_wrathful_joker_anim", rename = "Depression"},
+        j_card_sharp = {row = 0, artist = {'heroofyore'}, anim = "j_card_sharp_anim", rename = "Honesty"},
+        j_even_steven = {row = 0, artist = {'murdock'}, anim = "j_even_steven_anim", rename = "Sluice"},
+        j_chaos = {row = 0, artist = {'heroofyore'}, anim = "j_chaos_anim", rename = "Chinese Prisonboob"},
+        j_gluttenous_joker = {row = 0, artist = {'heroofyore'}, anim = "j_gluttenous_joker_anim", rename = "Cream-ation"},
+        j_wily = {row = 0, artist = {'heroofyore'}, anim = "j_wily_anim", rename = "{C:attention}ARE YOU A KILLER"},
+        j_mime = {row = 0, artist = {'heroofyore'}, anim = "j_mime_anim", rename = "Seven Years Different"},
+        j_mad = {row = 0, artist = {'murdock'}, anim = "j_mad_anim", rename = "Hold Note"},
+        j_hack = {row = 0, artist = {'heroofyore'}, anim = "j_hack_anim", rename = "Low Rating..."},
+        j_golden = {row = 0, artist = {'heroofyore'}, anim = "j_golden_anim", rename = "Unbeatable Joker"},
+        j_baseball = {row = 0, artist = {'heroofyore'}, anim = "j_baseball_anim", rename = "Whacktime"},
 
-        j_runner = {row = 0, artist = {'heroofyore'}, anim = "j_runner_anim"},
+        j_runner = {row = 0, artist = {'heroofyore'}, anim = "j_runner_anim", rename = "Speedrunner"},
 
-        j_scholar = {row = 0, artist = {'ploutre'}, anim = "j_scholar_anim"},
+        j_scholar = {row = 0, artist = {'ploutre'}, anim = "j_scholar_anim", rename = "Vivace"},
 
-        j_idol = {row = 0, artist = {'heroofyore'}, anim = "j_idol_anim"},
+        j_idol = {row = 0, artist = {'heroofyore'}, anim = "j_idol_anim", rename = "The Performance"},
 
-        j_crazy = {row = 0, artist = {'heroofyore'}, anim = "j_crazy_anim"},
-        j_riff_raff = {row = 0, artist = {'heroofyore'}, anim = "j_riff_raff_anim"},
-        j_fortune_teller = {row = 0, artist = {'heroofyore'}, anim = "j_fortune_teller_anim"},
-        j_rough_gem = {row = 0, artist = {'heroofyore'}, anim = "j_rough_gem_anim"},
-        j_blue_joker = {row = 0, artist = {'heroofyore'}, anim = "j_blue_joker_anim"},
-        j_lusty_joker = {row = 0, artist = {'heroofyore'}, anim = "j_lusty_joker_anim"},
-        j_perkeo = {row = 0, artist = {'guac'}, anim = "j_perkeo_anim"},
-        j_triboulet = {row = 0, artist = {'guac'}, anim = "j_triboulet_anim"},
-        j_caino = {row = 0, artist = {'guac'}, anim = "j_caino_anim"},
-        j_chicot = {row = 0, artist = {'guac'}, anim = "j_chicot_anim"},
-        j_yorick = {row = 0, artist = {'guac'}, anim = "j_yorick_anim"},
+        j_crazy = {row = 0, artist = {'heroofyore'}, anim = "j_crazy_anim", rename = "Spam Note"},
+        j_riff_raff = {row = 0, artist = {'heroofyore'}, anim = "j_riff_raff_anim", rename = "Crowd Uncontrolled"},
+        j_fortune_teller = {row = 0, artist = {'heroofyore'}, anim = "j_fortune_teller_anim", rename = "MIC CHECK"},
+        j_rough_gem = {row = 0, artist = {'heroofyore'}, anim = "j_rough_gem_anim", rename = "Painting With Dirt"},
+        j_blue_joker = {row = 0, artist = {'heroofyore'}, anim = "j_blue_joker_anim", rename = "The Memory"},
+        j_lusty_joker = {row = 0, artist = {'heroofyore'}, anim = "j_lusty_joker_anim", rename = "Obsession"},
+        j_perkeo = {row = 0, artist = {'guac'}, anim = "j_perkeo_anim", rename = "Maybegirl"},
+        j_triboulet = {row = 0, artist = {'guac'}, anim = "j_triboulet_anim", rename = "spellbang"},
+        j_caino = {row = 0, artist = {'guac'}, anim = "j_caino_anim", rename = "Chi Xu"},
+        j_chicot = {row = 0, artist = {'guac'}, anim = "j_chicot_anim", rename = "Peak Divide"},
+        j_yorick = {row = 0, artist = {'guac'}, anim = "j_yorick_anim", rename = "Pixelhavokk"},
     }
 
 
     G.UNCARDABLE_reduced_animation = {
-        j_raised_fist = {row = 0, artist = {'heroofyore'}, anim = "j_raised_fist_reduced_anim"},
-        j_lusty_joker = {row = 0, artist = {'heroofyore'}, anim = "j_lusty_joker_reduced_anim"},
-        j_mime = {row = 0, artist = {'heroofyore'}, anim = "j_mime_reduced_anim"},
-        j_burglar = {row = 0, artist = {'heroofyore'}, anim = "j_burglar_reduced_anim"},
-        j_onyx_agate = {row = 0, artist = {'heroofyore'}, anim = "j_onyx_agate_reduced_anim"},
-        j_tribe = {row = 0, artist = {'heroofyore'}, anim = "j_tribe_reduced_anim"},
+        j_raised_fist = {row = 0, artist = {'heroofyore'}, anim = "j_raised_fist_reduced_anim", rename = "Reprise"},
+        j_lusty_joker = {row = 0, artist = {'heroofyore'}, anim = "j_lusty_joker_reduced_anim", rename = "Obsession"},
+        j_mime = {row = 0, artist = {'heroofyore'}, anim = "j_mime_reduced_anim", rename = "Seven Years Different"},
+        j_burglar = {row = 0, artist = {'heroofyore'}, anim = "j_burglar_reduced_anim", rename = "Grand Theft Roomba"},
+        j_onyx_agate = {row = 0, artist = {'heroofyore'}, anim = "j_onyx_agate_reduced_anim", rename = "The Metaphor"},
+        j_tribe = {row = 0, artist = {'heroofyore'}, anim = "j_tribe_reduced_anim", rename = "The Way Back"},
     }
     --[[ animated_sub_5 = {
         j_lucky_cat = {row = 0, artist = {'heroofyore'}},
@@ -1370,6 +1415,11 @@
                     SMODS["Joker"]:take_ownership(data.key, {atlas = G.PROFILES[G.SETTINGS.profile].uncardable_alternates[data.key],
                     pos = {x = 0, y = 0 + position.row},
                     artist_credits = position.artist,
+                    process_loc_text = function(self)                                                              
+                        if not UNCARDABLE.config.disablejokernames then                                            
+                            G.localization.descriptions.Joker[self.key]["name"] = position.rename
+                        end                                                                                        
+                    end,                                                                                           
                 }, true)
                 end
                 
@@ -1438,6 +1488,11 @@
                             atlas = atlastable[chosen],
                             pos = {x = 0, y = 0 + skinType[chosen][data.key].row},
                             artist_credits = skinType[chosen][data.key].artist,
+                            process_loc_text = function(self)                                                              
+                                if not UNCARDABLE.config.disablejokernames then                                            
+                                    G.localization.descriptions.Joker[self.key]["name"] = skinType[chosen][data.key].rename
+                                end                                                                                        
+                            end,                                                                                           
                         }, true)
                     end
                 end
@@ -1448,6 +1503,11 @@
                 SMODS["Joker"]:take_ownership(jkr, {atlas = jkr .. "_reduced_anim",
                 pos = {x = 0, y = 0},
                 artist_credits = data.artist,
+                process_loc_text = function(self)                                                              
+                    if not UNCARDABLE.config.disablejokernames then                                            
+                        G.localization.descriptions.Joker[self.key]["name"] = data.rename
+                    end                                                                                        
+                end,                                                                                           
             }, true)
             end
         end

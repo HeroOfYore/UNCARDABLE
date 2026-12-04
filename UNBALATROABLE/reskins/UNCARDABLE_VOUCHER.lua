@@ -278,25 +278,25 @@ SMODS.Atlas{
 if not UNCARDABLE.config.disabled then
     for vchr, data in pairs(G.UNCARDABLE_Vouchers1) do
         if data.anim ~= nil then
-            if not UNCARDABLE.config.disablejokernames then
                 SMODS["Voucher"]:take_ownership(vchr, {atlas = vchr .. "_anim",
                 pos = {x = 0, y = 0},
                 artist_credits = data.artist,
                 process_loc_text = function(self)
+                    if not UNCARDABLE.config.disablejokernames then
                     G.localization.descriptions.Voucher[self.key]["name"] = data.rename
+                    end
                 end,
             }, true)
             else
                 SMODS["Voucher"]:take_ownership(vchr, {atlas = vchr .. "_anim",
                 pos = {x = 0, y = 0},
                 artist_credits = data.artist,
+                process_loc_text = function(self)                                      
+                    if not UNCARDABLE.config.disablejokernames then                    
+                    G.localization.descriptions.Voucher[self.key]["name"] = data.rename
+                    end                                                                
+                end,                                                                   
             }, true)
-        end
-        else
-            SMODS["Voucher"]:take_ownership(vchr, {atlas = "unvouchable",
-            pos = {x = 0 + data.pos, y = 0},
-            artist_credits = data.artist,
-        }, true)
         end
     end
     SMODS.Voucher:take_ownership("v_hieroglyph", {
@@ -308,7 +308,9 @@ if not UNCARDABLE.config.disabled then
             card.children.center:set_sprite_pos({x= 0, y = randomposweighted})
         end,
         process_loc_text = function(self)
+            if not UNCARDABLE.config.disablejokernames then
             G.localization.descriptions.Voucher[self.key]["name"] = "BGM"
+            end
         end,
     }, true)
 end
