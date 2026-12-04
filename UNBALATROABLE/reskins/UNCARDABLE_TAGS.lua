@@ -1,29 +1,29 @@
 
 G.UNCARDABLE_TAGS = {
-    tag_rare = {row = 0, artist = {"heroofyore"}, anim = "tag_rare_anim"},
-    tag_uncommon = {row = 0, artist = {"guac"}, anim = "tag_uncommon_anim"},
-    tag_negative = {row = 0, artist = {"heroofyore"}, anim = "tag_negative_anim"},
-    tag_foil = {row = 0, artist = {"heroofyore"}, anim = "tag_foil_anim"},
-    tag_holo = {row = 0, artist = {'heroofyore'}, anim = "tag_holo_anim"},
-    tag_polychrome = {row = 0, artist = {'heroofyore'}, anim = "tag_polychrome_anim"},
-    tag_investment = {row = 0, artist = {'heroofyore'}, anim = "tag_investment_anim"},
-    tag_voucher = {row = 0, artist = {'heroofyore'}, anim = "tag_voucher_anim"},
-    tag_boss = {row = 0, artist = {"ribbown", "guac"}, anim = "tag_boss_anim"},
-    tag_standard = {row = 0, artist = {'heroofyore'}, anim = "tag_standard_anim"},
-    tag_charm = {row = 0, artist = {'heroofyore'}, anim = "tag_charm_anim"},
-    tag_meteor = {row = 0, artist = {'heroofyore'}, anim = "tag_meteor_anim"},
-    tag_buffoon = {row = 0, artist = {'heroofyore'}, anim = "tag_buffoon_anim"},
-    tag_handy = {row = 0, artist = {'heroofyore'}, anim = "tag_handy_anim"},
-    tag_garbage = {row = 0, artist = {'heroofyore'}, anim = "tag_garbage_anim"},
-    tag_ethereal = {row = 0, artist = {'heroofyore'}, anim = "tag_ethereal_anim"},
-    tag_coupon = {row = 0, artist = {'heroofyore'}, anim = "tag_coupon_anim"},
-    tag_double = {row = 0, artist = {'guac'}},
-    tag_juggle = {row = 0, artist = {'heroofyore'}, anim = "tag_juggle_anim"},
-    tag_d_six = {row = 0, artist = {'heroofyore'}, anim = "tag_d_six_anim"},
-    tag_top_up = {row = 0, artist = {'heroofyore'}, anim = "tag_top_up_anim"},
-    tag_skip = {row = 0, artist = {'heroofyore'}, anim = "tag_skip_anim"},
-    tag_orbital = {row = 0, artist = {'heroofyore'}, anim = "tag_orbital_anim"},
-    tag_economy = {row = 0, artist = {'heroofyore'}, anim = "tag_economy_anim"},
+    tag_rare = {row = 0, artist = {"heroofyore"}, anim = "tag_rare_anim", rename = "Beta Tag"},
+    tag_uncommon = {row = 0, artist = {"guac"}, anim = "tag_uncommon_anim", rename = "Release Tag"},
+    tag_negative = {row = 0, artist = {"heroofyore"}, anim = "tag_negative_anim", rename = "Silence Tag"},
+    tag_foil = {row = 0, artist = {"heroofyore"}, anim = "tag_foil_anim", rename = "Gacha Tag"},
+    tag_holo = {row = 0, artist = {'heroofyore'}, anim = "tag_holo_anim", rename = "Combo Tag"},
+    tag_polychrome = {row = 0, artist = {'heroofyore'}, anim = "tag_polychrome_anim", rename = "RGB Tag"},
+    tag_investment = {row = 0, artist = {'heroofyore'}, anim = "tag_investment_anim", rename = "Crime Tag"},
+    tag_voucher = {row = 0, artist = {'heroofyore'}, anim = "tag_voucher_anim", rename = "Reference Tag"},
+    tag_boss = {row = 0, artist = {"ribbown", "guac"}, anim = "tag_boss_anim", rename = "Rewind Tag"},
+    tag_standard = {row = 0, artist = {'heroofyore'}, anim = "tag_standard_anim", rename = "Character Tag"},
+    tag_charm = {row = 0, artist = {'heroofyore'}, anim = "tag_charm_anim", rename = "Arcana Tag"},
+    tag_meteor = {row = 0, artist = {'heroofyore'}, anim = "tag_meteor_anim", rename = "Celestial Tag"},
+    tag_buffoon = {row = 0, artist = {'heroofyore'}, anim = "tag_buffoon_anim", rename = "UNTAGGABLE"},
+    tag_handy = {row = 0, artist = {'heroofyore'}, anim = "tag_handy_anim", rename = "Memory Tag"},
+    tag_garbage = {row = 0, artist = {'heroofyore'}, anim = "tag_garbage_anim", rename = "Ripped Tag"},
+    tag_ethereal = {row = 0, artist = {'heroofyore'}, anim = "tag_ethereal_anim", rename = "One More Tag"},
+    tag_coupon = {row = 0, artist = {'heroofyore'}, anim = "tag_coupon_anim", rename = "Grand Clef Auto"},
+    tag_double = {row = 0, artist = {'guac'}, rename = "Twin Tag"},
+    tag_juggle = {row = 0, artist = {'heroofyore'}, anim = "tag_juggle_anim", rename = "Three Body Tag"},
+    tag_d_six = {row = 0, artist = {'heroofyore'}, anim = "tag_d_six_anim", rename = "Lake Tag"},
+    tag_top_up = {row = 0, artist = {'heroofyore'}, anim = "tag_top_up_anim", rename = "Quavtosis Tag"},
+    tag_skip = {row = 0, artist = {'heroofyore'}, anim = "tag_skip_anim", rename = "Spin Tag"},
+    tag_orbital = {row = 0, artist = {'heroofyore'}, anim = "tag_orbital_anim", rename = "Schwarzchild Tag"},
+    tag_economy = {row = 0, artist = {'heroofyore'}, anim = "tag_economy_anim", rename = "Plush Tag"},
 }
 
 SMODS.Atlas {
@@ -119,16 +119,6 @@ SMODS.Atlas {
 SMODS.Atlas {
     key = "tag_standard_anim",
     path = "TAGS/UNCROSSABLE.png",
-    atlas_table = "ANIMATION_ATLAS",
-    frames = 19,
-    fps = 10,
-    px = 34,
-    py = 34,
-}
-
-SMODS.Atlas {
-    key = "tag_charm_anim",
-    path = "TAGS/UNTAROTABLE.png",
     atlas_table = "ANIMATION_ATLAS",
     frames = 19,
     fps = 10,
@@ -280,12 +270,22 @@ then
         then 
             SMODS["Tag"]:take_ownership(tag, {atlas = tag .. "_anim",
             pos = {x = 0, y = 0},
-            artist_credits = data.artist
+            artist_credits = data.artist,
+            process_loc_text = function(self)                                      
+                if not UNCARDABLE.config.disablejokernames then                    
+                G.localization.descriptions.Tag[self.key]["name"] = data.rename
+                end                                                                
+            end,                                                                   
             }, true)
         else
             SMODS["Tag"]:take_ownership(tag, {atlas = tag,
             pos = {x = 0, y = 0},
-            artist_credits = data.artist
+            artist_credits = data.artist,
+            process_loc_text = function(self)                                      
+                if not UNCARDABLE.config.disablejokernames then                    
+                G.localization.descriptions.Tag[self.key]["name"] = data.rename    
+                end                                                                
+            end,                                                                   
             }, true)
         end
     end
