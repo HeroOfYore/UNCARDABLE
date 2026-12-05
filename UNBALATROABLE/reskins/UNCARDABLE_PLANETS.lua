@@ -1,16 +1,16 @@
 G.UNCARDABLE_planets = {
-    c_mercury = {pos = 0, variants = 4, artist = {'guac'}, anim = "c_mercury"},
-    c_venus = {pos = 1, variants = 2, artist = {'guac'}, anim = "c_venus"},
-    c_earth = {pos = 2, variants = 1, artist = {'guac'}, anim = "c_earth"},
-    c_mars = {pos = 3, variants = 2, artist = {'guac'}, anim = "c_mars"},
-    c_jupiter = {pos = 4, variants = 1, artist = {'guac'}, anim = "c_jupiter"},
-    c_saturn = {pos = 5, variants = 3, artist = {'guac'}, anim = "c_saturn"},
-    c_uranus = {pos = 6, variants = 1, artist = {'guac'}, anim = "c_uranus"},
-    c_neptune = {pos = 7, variants = 1, artist = {'guac'}, anim = "c_neptune"},
-    c_pluto = {pos = 8, variants = 2, artist = {'guac'}, anim = "c_pluto"},
-    c_planet_x = {pos = 9, variants = 3, artist = {'guac'}, anim = "c_planet_x"},
-    c_ceres = {pos = 10, variants = 2, artist = {'guac'}, anim = "c_ceres"},
-    c_eris = {pos = 11, variants = 1, artist = {'guac'}, anim = "c_eris"},
+    c_mercury = {pos = 0, variants = 4, artist = {'guac'}, anim = "c_mercury", rename1 = "The Pocos", rename2 = "The Pocos", rename3 = "Poctave", rename4 = "Poctave"},
+    c_venus = {pos = 1, variants = 2, artist = {'guac'}, anim = "c_venus", rename1 = "Crest", rename2 = "Crest"},
+    c_earth = {pos = 2, variants = 1, artist = {'guac'}, anim = "c_earth", rename1 = "Ramen Girl"},
+    c_mars = {pos = 3, variants = 2, artist = {'guac'}, anim = "c_mars", rename1 = "DC", rename2 = "DC"},
+    c_jupiter = {pos = 4, variants = 1, artist = {'guac'}, anim = "c_jupiter", rename1 = "Beat"},
+    c_saturn = {pos = 5, variants = 3, artist = {'guac'}, anim = "c_saturn", rename1 = "Rest", rename2 = "Rest", rename3 = "Rest"},
+    c_uranus = {pos = 6, variants = 1, artist = {'guac'}, anim = "c_uranus", rename1 = "Treble & Clef"},
+    c_neptune = {pos = 7, variants = 1, artist = {'guac'}, anim = "c_neptune", rename1 = "Scoopy"},
+    c_pluto = {pos = 8, variants = 2, artist = {'guac'}, anim = "c_pluto", rename1 = "Quaver", rename2 = "Shrimp Quaver"},
+    c_planet_x = {pos = 9, variants = 3, artist = {'guac'}, anim = "c_planet_x", rename1 = "Penny", rename2 = "Sforzando", rename3 = "Sforzando"},
+    c_ceres = {pos = 10, variants = 2, artist = {'guac'}, anim = "c_ceres", rename1 = "Grace", rename2 = "Stanza"},
+    c_eris = {pos = 11, variants = 1, artist = {'guac'}, anim = "c_eris", rename1 = "Eve"},
 }
 
 SMODS.Atlas {
@@ -147,6 +147,11 @@ if not UNCARDABLE.config.disabled then
                 atlas = planet.. "_anim",
                 pos = {x = 0, y = pos},
                 artist_credits = {"guac"},
+                process_loc_text = function(self)                                      
+                    if not UNCARDABLE.config.disablejokernames then                    
+                    G.localization.descriptions.Planet[self.key]["name"] = data["rename"..pos+1]
+                    end                                                                
+                end,                                                                   
             }, true)
         else
             local randompos = math.random(0, data.variants - 1)
@@ -154,6 +159,11 @@ if not UNCARDABLE.config.disabled then
             atlas = planet .. "_anim",
             pos = {x = 0, y = 0 + randompos},
             artist_credits = {"guac"},
+            process_loc_text = function(self)                                      
+                if not UNCARDABLE.config.disablejokernames then                    
+                G.localization.descriptions.Planet[self.key]["name"] = data["rename" .. randompos+1]
+                end                                                                
+            end,                                                                   
             --set_sprites = function(self, card, front)
             --    card.children.center:set_sprite_pos{x = 0, y = randompos}
             --    print("randompos chosen: ", randompos)
@@ -179,6 +189,11 @@ function UNCARDABLE.UNCARD_REINIT_PLANETS()
                 unlocked = true,
                 discovered = true,
                 artist_credits = {"guac"},
+                process_loc_text = function(self)                                      
+                    if not UNCARDABLE.config.disablejokernames then                    
+                    G.localization.descriptions.Planet[self.key]["name"] = data["rename" .. pos+1]
+                    end                                                                
+                end,                                                                   
             }, true)
         else
             local randompos = math.random(0, data.variants - 1)
@@ -188,6 +203,11 @@ function UNCARDABLE.UNCARD_REINIT_PLANETS()
             unlocked = true,
             discovered = true,
             artist_credits = {"guac"},
+            process_loc_text = function(self)                                      
+                if not UNCARDABLE.config.disablejokernames then                    
+                G.localization.descriptions.Planet[self.key]["name"] = data["rename" .. randompos+1]
+                end                                                                
+            end,                                                                   
         }, true)
     end
     end

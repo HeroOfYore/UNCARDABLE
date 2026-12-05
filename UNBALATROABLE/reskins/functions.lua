@@ -361,6 +361,11 @@ function UNCARDABLE_create_planet_UIBox()
 			},
 		})
 	end
+	table.insert(planet_tables, {
+			n = G.UIT.R, config = {align = "cm"}, nodes = {
+			{n = G.UIT.T, config = {text = "Names will only change on reload", colour = G.C.UI.TEXT_LIGHT, scale = 0.5}}
+		}
+	})
 	local planet_pool = {}
 	for k, v in pairs(G.P_CENTER_POOLS.Planet) do
 			--print(v.key)
@@ -398,6 +403,9 @@ function UNCARDABLE.alternate_config_planets(center)
 		1.03 * G.CARD_H,
 		{ card_limit = 4, type = "title", highlight_limit = 0, collection = true,}
 	)
+
+
+
 	local planet_tables = {
 		n = G.UIT.R,
 		config = { align = "cm", padding = 0, no_fill = true},
@@ -431,7 +439,6 @@ function UNCARDABLE.alternate_config_planets(center)
 		obj.artist_credits = planetcard.artist
 		G.planet_collection[1]:emplace(card)
 	end
-	
 	--INIT_COLLECTION_CARD_ALERTS()
 	local args = {
 		back_func = G.uncard_prev_collec,
