@@ -80,3 +80,14 @@ if not UNCARDABLE.config.reduced_anims then
 end
 '''
 match_indent = true
+
+
+
+[[patches]]
+[patches.pattern]
+target = "functions/button_callbacks.lua"
+pattern = """    e.config.toggle_callback(e.config.ref_table.ref_table[e.config.ref_table.ref_value])"""
+position = "at"
+payload = """    e.config.toggle_callback(e.config.ref_table.ref_table[e.config.ref_table.ref_value], e) -- patched by aikyoori lmaooo"""
+overwrite = true
+match_indent = true

@@ -1,14 +1,4 @@
 return {
-    descriptions = {
-        Other = {
-            headsup = {
-                text = {
-                    "This suit is recommended",
-                    "for use with config option Change Suits",
-                },
-            },
-        },
-    },
     ["misc"] ={
         quips = {
             dq_1={
@@ -144,7 +134,15 @@ return {
                         "1% chance of crashing on hand played"
                 },
             },
-
+            --intro stuff
+            k_uncardable_extras_dialog_intro_next = "Next",
+            k_uncardable_intro_dialog_none_text = "None",
+            k_uncardable_intro_dialog_none_desc = "No extras; just the reskins",
+            k_uncardable_intro_dialog_some_text = "Some",
+            k_uncardable_intro_dialog_some_desc = "Chipispis mode, some renamed hands, and renamed jokers",
+            k_uncardable_intro_dialog_all_text = "All",
+            k_uncardable_intro_dialog_all_desc = "Everything. Definitely make sure to switch decks in the Customize Deck menu",
+            k_uncardable_extra_dialog_finish = "Select",
             --ui stuff
             uncard_chips = "chipispis",
             uncard_skins = "Reskin Selection",
@@ -533,6 +531,38 @@ return {
                     "{C:inactive}(ex: {C:attention}10 8 6 5 3{C:inactive})",
                 },
             },
-        }
+        },
+        UNCARDABLE_Dialog = {
+            --intro
+            uncardable_extras_dialog_intro = {
+                name = "",
+                text = {
+                    "Welcome to UNCARDABLE",
+                    "We've done a {C:attention}lot{},",
+                    "so there's some settings you should choose",
+                    "whether you want enabled",
+                }
+            },
+            uncardable_extras_dialog_details = {
+                name = "",
+                text = {
+                    "There's a lot of optional extras!",
+                    "These include: {C:red}chipispis mode{},",
+                    "{C:blue}Custom suits{}, some renamed hands,", 
+                    "as well as the ability to change the UI palettes",
+                    "based on UNBEATABLE's arcade mode colours!",
+                    "(This is also all changeable in the ingame mod",
+                    "config later)",
+                }
+            }
+        },
+        Other = {
+            headsup = {
+                text = {
+                    "This suit is recommended",
+                    "for use with config option Change Suits",
+                },
+            },
+        },
     }
 }
