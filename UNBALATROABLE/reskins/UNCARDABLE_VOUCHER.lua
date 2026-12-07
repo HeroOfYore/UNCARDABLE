@@ -288,8 +288,8 @@ if not UNCARDABLE.config.disabled then
                 end,
             }, true)
             else
-                SMODS["Voucher"]:take_ownership(vchr, {atlas = vchr .. "_anim",
-                pos = {x = 0, y = 0},
+                SMODS["Voucher"]:take_ownership(vchr, {atlas = "unvouchable",
+                pos = {x = data.pos, y = 0},
                 artist_credits = data.artist,
                 process_loc_text = function(self)                                      
                     if not UNCARDABLE.config.disablejokernames then                    
