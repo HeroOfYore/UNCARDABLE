@@ -6,7 +6,7 @@ G.UNCARDABLE_Vouchers1 = {
     v_telescope = {artist = {"heroofyore"}, anim = "v_telescope_anim", rename = "Reconnaissance"},
     v_observatory = {artist = {"heroofyore"}, anim = "v_observatory_anim", rename = "Stakeout"},
     v_directors_cut = {artist = {"heroofyore"}, anim = "v_directors_cut_anim", rename = "Heirloom"},
-    v_blank = {artist = {"heroofyore"}, anim = "v_blank_anim", "Holes in the World"},
+    v_blank = {artist = {"heroofyore"}, anim = "v_blank_anim", rename = "Holes in the World"},
     v_nacho_tong = {artist = {"heroofyore"}, anim = "v_nacho_tong_anim", rename = "Chef"},
     v_clearance_sale = {artist = {"heroofyore"}, anim = "v_clearance_sale_anim", rename = "Seasonal Sale"},
     v_overstock_norm = {artist = {"heroofyore"}, anim = "v_overstock_norm_anim", rename = "Breakout"},
