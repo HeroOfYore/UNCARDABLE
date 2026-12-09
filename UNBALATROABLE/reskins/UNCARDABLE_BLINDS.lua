@@ -16,7 +16,7 @@ G.UNCARDABLE_BLINDS = {
     bl_manacle = {artist = {'heroofyore'}, anim = "bl_manacle_anim", rename = "The Keys"},
     bl_eye = {artist = {'heroofyore'}, anim = "bl_eye_anim", rename = "The Light"},
     bl_mouth = {artist = {'heroofyore'}, anim = "bl_mouth_anim", rename = "The Drum"},
-    bl_plant = {artist = {'heroofyore'}, anim = "bl_plant_anim", rename = "the Loss"},
+    bl_plant = {artist = {'heroofyore'}, anim = "bl_plant_anim", rename = "The Loss"},
     bl_serpent = {artist = {'heroofyore'}, anim = "bl_serpent_anim", rename = "The Hold"},
     bl_pillar = {artist = {'heroofyore'}, anim = "bl_pillar_anim", rename = "The Offset"},
     bl_needle = {artist = {'heroofyore'}, anim = "bl_needle_anim", rename = "The Motion"},
