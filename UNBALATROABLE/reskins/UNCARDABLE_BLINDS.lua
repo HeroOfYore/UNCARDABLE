@@ -303,15 +303,49 @@ SMODS.Atlas {
 
 if not UNCARDABLE.config.disabled then
     for blind, data in pairs(G.UNCARDABLE_BLINDS) do
-        SMODS["Blind"]:take_ownership(blind, {atlas = data.anim,
-        pos = {x = 0, y = 0},
-        artist_credits = data.credits,
-        process_loc_text = function(self)
-            if not UNCARDABLE.config.disablejokernames then
-                G.localization.descriptions.Blind[self.key]["name"] = data.rename
-            end
-        end,
-    }, true)
+        if blind ~= "bl_wheel" then
+            SMODS["Blind"]:take_ownership(blind, {atlas = data.anim,
+            pos = {x = 0, y = 0},
+            --artist_credits = data.credits,
+            process_loc_text = function(self)
+                if not UNCARDABLE.config.disablejokernames then
+                    G.localization.descriptions.Blind[self.key]["name"] = data.rename
+                end
+            end,
+        }, true)
+        else
+            SMODS["Blind"]:take_ownership(blind, {atlas = data.anim,
+            pos = {x = 0, y = 0},
+            loc_vars = function(self)
+                local numerator, denominator = SMODS.get_probability_vars(self, 1, 7, 'uncardable_wheel')
+                return { vars = {numerator, denominator}}
+            end,
+            collection_loc_vars = function(self)
+                return {vars = { '1' } }
+            end,
+            calculate = function(self, blind, context)
+                if context.blind_disabled then
+                    for i = 1, #G.hand.cards do
+                        if G.hand.cards[i].facing == 'back' then
+                            G.hand.cards[i]:flip()
+                        end
+                    end
+                    for _, playing_card in pairs(G.playing_cards) do
+                        playing_card.ability.wheel_flipped = nil
+                    end
+                end
+
+                if blind.disabled then return end
+                
+                if context.stay_flipped and context.to_area == G.hand and
+                    SMODS.pseudorandom_probability(blind, 'uncardable_wheel', 1, 7) then
+                        return {
+                            stay_flipped = true
+                        }
+                    end
+                end
+        }, true)
+        end
     end
     --[[if UNCARDABLE.config.extras then
         SMODS["Blind"]:take_ownership("bl_eye", {
