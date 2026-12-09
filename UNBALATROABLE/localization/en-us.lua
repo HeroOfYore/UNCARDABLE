@@ -524,7 +524,7 @@ return {
                 },
             },
             j_shortcut={
-                name="Penny's Hole'",
+                name="Penny's Hole",
                 text={
                     "Allows {C:attention}Lesbians{} to be",
                     "made with gaps of {C:attention}1 rank",
