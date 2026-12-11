@@ -77,14 +77,14 @@
     }
 
     G.UNCARDABLE_jokers2 = {
-        j_drunkard = {pos = 0, artist = {'yuki'}, rename = "Bartender"},
+        j_drunkard = {pos = 0, artist = {'yuki'}, rename = "Bart Ender"},
         j_jolly = {pos = 1, artist = {'grimp'}, rename = "Amogus"},
         j_mad = {pos = 2, artist = {'feesh'}, rename = "67lence"},
         j_hack = {pos = 3, artist = {'stanza'}, rename = "Low Rating..."},
         j_certificate = {pos = 4, artist = {'heroofyore'}, rename = "APB"},
         j_green_joker = {pos = 5, artist = {'stanza'}, rename = "Rest Joker"},
         j_throwback = {pos = 6, artist = {'stanza'}, rename = "Familiar"},
-        j_blue_joker = {pos = 7, artist = {'guac'}, rename = "Plushy"},
+        j_blue_joker = {pos = 7, artist = {'guac'}, rename = "Plushie"},
     }
 
     G.UNCARDABLE_jokers3 = {
@@ -548,7 +548,7 @@
         j_red_card = {row = 0, artist = {'heroofyore'}, anim = "j_red_card_anim", rename = "please read the text :("},
         j_burglar = {row = 0, artist = {'heroofyore'}, anim = "j_burglar_anim", rename = "Grand Theft Roomba"},
         j_wrathful_joker = {row = 0, artist = {'heroofyore'}, anim = "j_wrathful_joker_anim", rename = "Depression"},
-        j_card_sharp = {row = 0, artist = {'heroofyore'}, anim = "j_card_sharp_anim", rename = "Honesty"},
+        j_card_sharp = {row = 0, artist = {'heroofyore'}, anim = "j_card_sharp_anim", rename = "Never Lied To You"},
         j_even_steven = {row = 0, artist = {'murdock'}, anim = "j_even_steven_anim", rename = "Sluice"},
         j_chaos = {row = 0, artist = {'heroofyore'}, anim = "j_chaos_anim", rename = "Chinese Prisonboob"},
         j_gluttenous_joker = {row = 0, artist = {'heroofyore'}, anim = "j_gluttenous_joker_anim", rename = "Cream-ation"},
