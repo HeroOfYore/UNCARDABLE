@@ -52,11 +52,11 @@
         j_stuntman = {pos = 50, artist = {'fieldofgrass'}, rename = "Grind Time"},
         j_four_fingers = {pos = 51, artist = {'ploutre'}, rename = "But That's Just a Theory"},
         j_walkie_talkie = {pos = 52, artist ={'$3suvi'}, rename = "Press Release"},
-        j_trading = {pos = 53, artist = {'heroofyore'}, rename = "Doomed"},
-        j_flash = {pos = 54, artist = {'heroofyore'}, rename = "Snacks"},
+        j_trading = {pos = 53, artist = {'heroofyore'}, rename = "Doomed Card"},
+        j_flash = {pos = 54, artist = {'heroofyore'}, rename = "Konbini"},
         j_juggler = {pos = 55, artist = {'ploutre'}, rename = "The Charmer"},
         j_seeing_double = {pos = 56, artist = {'ploutre'}, rename = "Sibannacus"},
-        j_drunkard = {pos = 57, artist = {'ploutre'}, rename = "Bartender"},
+        j_drunkard = {pos = 57, artist = {'ploutre'}, rename = "Bart Ender"},
         j_certificate = {pos = 58, artist = {'yuki'}, rename = "APB"},
         --j_credit_card = {pos = 59, artist = {'ploutre'}},
         j_square = {pos = 60, artist = {'ploutre'}, rename = "I KNOW WHAT KIND OF PERSON YOU ARE"},
@@ -543,7 +543,7 @@
 
         j_mystic_summit = {row = 0, artist = {'heroofyore'}, anim = "j_mystic_summit_anim", rename = "Tonic Top"},
         j_erosion = {row = 0, artist = {'heroofyore'}, anim = "j_erosion_anim", rename = "That Tree"},
-        j_arrowhead = {row = 0, artist = {'heroofyore'}, anim ="j_arrowhead_anim", rename = "The Opener"},
+        j_arrowhead = {row = 0, artist = {'heroofyore'}, anim ="j_arrowhead_anim", rename = "Opening Act"},
 
         j_red_card = {row = 0, artist = {'heroofyore'}, anim = "j_red_card_anim", rename = "please read the text :("},
         j_burglar = {row = 0, artist = {'heroofyore'}, anim = "j_burglar_anim", rename = "Grand Theft Roomba"},
