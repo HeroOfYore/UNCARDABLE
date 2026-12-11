@@ -283,7 +283,10 @@ then
             artist_credits = data.artist,
             process_loc_text = function(self)                                      
                 if not UNCARDABLE.config.disablejokernames then                    
-                G.localization.descriptions.Tag[self.key]["name"] = data.rename    
+                    G.localization.descriptions.Tag[self.key]["name"] = data.rename    
+                    if tag == "tag_double" then
+                        G.localization.descriptions.Tag[self.key].text[3] = string.gsub(G.localization.descriptions.Tag[self.key].text[3], "Double Tag", data.rename)
+                    end
                 end                                                                
             end,                                                                   
             }, true)

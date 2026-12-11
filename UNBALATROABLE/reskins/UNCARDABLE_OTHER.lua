@@ -196,5 +196,12 @@ if not UNCARDABLE.disabled then
          G.localization.misc.suits_singular.Diamonds = string.gsub(G.localization.misc.suits_singular.Diamonds, "Diamond", "Synth")
          G.localization.misc.suits_singular.Clubs  = string.gsub(G.localization.misc.suits_singular.Clubs, "Club", "Drum")
       end
+      if UNCARDABLE.config.rename_hand_types then
+         G.localization.descriptions.Joker.j_four_fingers.text[2] = string.gsub(G.localization.descriptions.Joker.j_four_fingers.text[2], "Straight", "Lesbian")
+         G.localization.descriptions.Joker.j_runner.text[3] = string.gsub(G.localization.descriptions.Joker.j_runner.text[3], "Straight", "Lesbian")
+         G.localization.descriptions.Joker.j_superposition.text[3] = string.gsub(G.localization.descriptions.Joker.j_superposition.text[3], "Straight", "Lesbian")
+         G.localization.descriptions.Joker.j_shortcut.text[1] = string.gsub(G.localization.descriptions.Joker.j_shortcut.text[1], "Straight", "Lesbian")
+         G.localization.misc.poker_hands.Straight = "Lesbian"
+      end
    end
 end

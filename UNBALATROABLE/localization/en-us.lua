@@ -281,7 +281,6 @@ return {
             Pair="Pair",
             ["Pair Yuri"] = "Yuri",
             ["Royal Flush"]="Royal Flush",
-            Straight="Lesbian",
             ["Straight Flush"]="Sapphic Flush",
             ["Three of a Kind"]="Three of a Kind",
             ["Three of a Kind Yuri"]="Polycule",
@@ -494,42 +493,6 @@ return {
                 {
                     "NeatNeet"
                 }
-            },
-        },
-        Joker = {
-            j_four_fingers={
-                name="But That's Just A Theory",
-                text={
-                    "All {C:attention}Flushes{} and",
-                    "{C:attention}Lesbians{} can be",
-                    "made with {C:attention}4{} cards",
-                },
-            },
-            j_runner={
-                name="Speedrunner",
-                text={
-                    "Gains {C:chips}+#2#{} Chips",
-                    "if played hand",
-                    "contains a {C:attention}Lesbian{}",
-                    "{C:inactive}(Currently {C:chips}+#1#{C:inactive} Chips)",
-                },
-            },
-            j_superposition={
-                name="ROPE BURN",
-                text={
-                    "Create a {C:tarot}Tarot{} card if",
-                    "poker hand contains an",
-                    "{C:attention}Ace{} and a {C:attention}Lesbian{}",
-                    "{C:inactive}(Must have room)",
-                },
-            },
-            j_shortcut={
-                name="Penny's Hole",
-                text={
-                    "Allows {C:attention}Lesbians{} to be",
-                    "made with gaps of {C:attention}1 rank",
-                    "{C:inactive}(ex: {C:attention}10 8 6 5 3{C:inactive})",
-                },
             },
         },
         UNCARDABLE_Dialog = {
