@@ -498,7 +498,7 @@ return {
         },
         Joker = {
             j_four_fingers={
-                name="Four Fingers",
+                name="But That's Just A Theory",
                 text={
                     "All {C:attention}Flushes{} and",
                     "{C:attention}Lesbians{} can be",
