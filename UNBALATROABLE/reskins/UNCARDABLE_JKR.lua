@@ -1624,7 +1624,7 @@
         pos = {x = 0, y = 0},
         process_loc_text = function(self)
             if not UNCARDABLE.config.disablejokernames then                          
-                G.localization.descriptions.Joker[self.key]["name"] = "BANG!",
+                G.localization.descriptions.Joker[self.key]["name"] = "BANG!"
             end                                                                      
         end,
 
