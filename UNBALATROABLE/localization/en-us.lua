@@ -287,6 +287,14 @@ return {
             ["Two Pair"]="Two Pair",
             ["Two Pair Yuri"] = "Open Relationship",
         },
+        challenge_names = {
+            c_uncardable_ramenroute = "Ramen Girl Route",
+        },
+        v_text = {
+            ch_c_ramenroute_1 = {"{C:red}Ramen Girl{} and {C:enhanced}Beat{} have"},
+            ch_c_ramenroute_2 = {"an excursion together."},
+        }
+        
     },
     ["descriptions"]={
         ["UNCARDABLE Artist"] = {
