@@ -197,7 +197,7 @@ function UNCARDABLE.UIBox_extras_intro(page)
         }
     end
     return {
-        n = G.UIT.ROOT, config = { align = "cm", colour = G.C.DYN_UI.BOSS_DARK, padding = 32.01, r = 0.1, can_collide = true}, nodes = {
+        n = G.UIT.ROOT, config = { align = "cm", colour = {0.32,0.36,0.41,0.6}, padding = 32.01, r = 0.1, can_collide = true}, nodes = {
             {
                 n = G.UIT.R, config = {padding = 0.0}, nodes = {
                     {
